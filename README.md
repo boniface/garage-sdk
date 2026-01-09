@@ -1,9 +1,9 @@
 # Garage SDK
 
-[![CI](https://github.com/bonifacekabaso/garage-sdk/actions/workflows/ci.yml/badge.svg)](https://github.com/bonifacekabaso/garage-sdk/actions/workflows/ci.yml)
+[![CI](https://github.com/boniface/garage-sdk/actions/workflows/ci.yml/badge.svg)](https://github.com/boniface/garage-sdk/actions/workflows/ci.yml)
 [![Crates.io](https://img.shields.io/crates/v/garage-sdk.svg)](https://crates.io/crates/garage-sdk)
 [![Documentation](https://docs.rs/garage-sdk/badge.svg)](https://docs.rs/garage-sdk)
-[![License](https://img.shields.io/crates/l/garage-sdk.svg)](https://github.com/bonifacekabaso/garage-sdk#license)
+[![License](https://img.shields.io/crates/l/garage-sdk.svg)](https://github.com/boniface/garage-sdk#license)
 
 An async Rust SDK for [Garage](https://garagehq.deuxfleurs.fr/) (S3-compatible) that uploads files from paths, URLs, or bytes and returns a stable public URL for CDN or proxy-fronted access.
 Designed for production deployments where Garage sits behind a signing proxy (e.g., Envoy) or a public CDN base URL.
@@ -387,7 +387,7 @@ match uploader.upload_from_path("./file.txt").await {
 [dependencies]
 garage-sdk = { path = "../garage-sdk" }
 # Or from a git repository:
-# garage-sdk = { git = "https://github.com/yourname/garage-sdk" }
+# garage-sdk = { git = "https://github.com/boniface/garage-sdk" }
 ```
 
 ### Example Integration

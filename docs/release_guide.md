@@ -72,6 +72,18 @@ For pre-releases, use suffixes like:
 This project targets Rust 1.92 (Edition 2024). Update the MSRV in `Cargo.toml`
 and `.github/workflows/ci.yml` together.
 
+## Changelog Workflow
+
+The GitHub release body is generated from the `CHANGELOG.md` section that matches
+the version you pass to the release workflow. Keep entries under `[Unreleased]`
+and promote them into a dated release section right before publishing.
+
+Checklist:
+
+- Ensure there is a `## [Unreleased]` section at the top
+- Add a `## [X.Y.Z] - YYYY-MM-DD` section with the changes you’re releasing
+- Verify the version matches `Cargo.toml`
+
 ## Troubleshooting
 
 ### "Version in Cargo.toml doesn't match"
