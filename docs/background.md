@@ -1,5 +1,13 @@
 
 # Garage S3 Object Storage: Deployment Guide
+
+This guide is for operators. It assumes you already run Garage and want a secure,
+scalable setup for private uploads and public asset delivery.
+
+If you only need the Rust SDK, start with the README:
+[README.md](../README.md)
+
+Highlights:
 * **Garage v2.x** on **bare metal** (3 nodes)
 * **Cloudflare → Envoy → Garage**
 * **Uploads** via `s3.example.com` (apps sign requests normally)
@@ -506,3 +514,4 @@ sudo systemctl disable garage
 
 ---
 
+Back to the SDK overview: [README.md](../README.md)

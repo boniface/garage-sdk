@@ -8,6 +8,8 @@
 An async Rust SDK for [Garage](https://garagehq.deuxfleurs.fr/) (S3-compatible) that uploads files from paths, URLs, or bytes and returns a stable public URL for CDN or proxy-fronted access.
 Designed for production deployments where Garage sits behind a signing proxy (e.g., Envoy) or a public CDN base URL.
 
+Need a production-ready Garage + Envoy setup? See [docs/background.md](docs/background.md) for the full deployment guide.
+
 ## Features
 
 - **Upload from multiple sources**: Local files, URLs, or raw bytes
