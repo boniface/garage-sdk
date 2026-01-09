@@ -7,6 +7,7 @@ This document describes how to release a new version of garage-sdk.
 1. You have push access to the repository
 2. The `CARGO_REGISTRY_TOKEN` secret is configured in GitHub (Settings → Secrets → Actions)
 3. A GitHub environment called `crates-io` exists (Settings → Environments)
+4. Rust 1.92 or newer is installed (MSRV)
 
 ## Release Steps
 
@@ -66,6 +67,11 @@ For pre-releases, use suffixes like:
 - `1.0.0-beta.1`
 - `1.0.0-rc.1`
 
+## MSRV
+
+This project targets Rust 1.92 (Edition 2024). Update the MSRV in `Cargo.toml`
+and `.github/workflows/ci.yml` together.
+
 ## Troubleshooting
 
 ### "Version in Cargo.toml doesn't match"
@@ -108,4 +114,3 @@ This hides it from new installations but doesn't break existing users.
 3. Add protection rules:
    - Require reviewers (optional)
    - Restrict to `main` branch
-

@@ -368,15 +368,15 @@ fn map_s3_error(
     limit_message: Option<&'static str>,
     size_limit: Option<u64>,
 ) -> Error {
-    if let Some(message) = limit_message {
-        if error_chain_contains_message(error, message) {
-            return Error::Config {
-                message: match size_limit {
-                    Some(limit) => format!("downloaded content size exceeds maximum {}", limit),
-                    None => "downloaded content size exceeds maximum".into(),
-                },
-            };
-        }
+    if let Some(message) = limit_message
+        && error_chain_contains_message(error, message)
+    {
+        return Error::Config {
+            message: match size_limit {
+                Some(limit) => format!("downloaded content size exceeds maximum {}", limit),
+                None => "downloaded content size exceeds maximum".into(),
+            },
+        };
     }
 
     Error::S3Operation {

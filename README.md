@@ -17,6 +17,7 @@ Designed for production deployments where Garage sits behind a signing proxy (e.
 - **Configurable limits**: Set max file size and download timeouts
 - **Tracing integration**: Debug logging via the `tracing` crate
 - **Async/await**: Built on `tokio` for async operations
+- **MSRV**: Rust 1.92 (Edition 2024)
 
 ## Installation
 
