@@ -1,9 +1,6 @@
 version: 2
 updates:
   - package-ecosystem: "cargo"
-    version: 2
-updates:
-  - package-ecosystem: "cargo"
     directory: "/"
     schedule:
       interval: "weekly"
@@ -19,6 +16,3 @@ updates:
       interval: "weekly"
     commit-message:
       prefix: "ci"
-    labels:
-      - "ci"
-

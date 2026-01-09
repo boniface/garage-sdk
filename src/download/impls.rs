@@ -5,8 +5,8 @@ use std::error::Error as StdError;
 use std::future::Future;
 use std::path::Path;
 use std::sync::{
-    atomic::{AtomicU64, Ordering},
     Arc,
+    atomic::{AtomicU64, Ordering},
 };
 use url::Url;
 
@@ -75,7 +75,8 @@ impl ReqwestDownloader {
 }
 
 impl Downloader for ReqwestDownloader {
-    type Stream = SyncStream<futures_util::stream::BoxStream<'static, std::result::Result<Bytes, BodyError>>>;
+    type Stream =
+        SyncStream<futures_util::stream::BoxStream<'static, std::result::Result<Bytes, BodyError>>>;
     type Future<'a> =
         std::pin::Pin<Box<dyn Future<Output = Result<DownloadResult<Self::Stream>>> + Send + 'a>>;
 
@@ -86,15 +87,15 @@ impl Downloader for ReqwestDownloader {
         max_file_size: u64,
     ) -> Self::Future<'a> {
         Box::pin(async move {
-            let response = self
-                .client
-                .get(url.clone())
-                .send()
-                .await
-                .map_err(|e| Error::Download {
-                    url: url.to_string(),
-                    reason: e.to_string(),
-                })?;
+            let response =
+                self.client
+                    .get(url.clone())
+                    .send()
+                    .await
+                    .map_err(|e| Error::Download {
+                        url: url.to_string(),
+                        reason: e.to_string(),
+                    })?;
 
             if !response.status().is_success() {
                 return Err(Error::Download {
@@ -282,8 +283,8 @@ mod tests {
 
     #[test]
     fn test_select_download_strategy_streams_when_length_unknown() {
-        let strategy = select_download_strategy(None, 8 * 1024, 64 * 1024)
-            .expect("expected a valid strategy");
+        let strategy =
+            select_download_strategy(None, 8 * 1024, 64 * 1024).expect("expected a valid strategy");
         assert_eq!(strategy, DownloadStrategy::Stream);
     }
 
@@ -307,9 +308,8 @@ mod tests {
     #[tokio::test]
     async fn test_limit_stream_tracks_size() {
         let data = vec![1_u8; 5];
-        let stream = futures_util::stream::iter(vec![Ok::<Bytes, BodyError>(Bytes::from(
-            data.clone(),
-        ))]);
+        let stream =
+            futures_util::stream::iter(vec![Ok::<Bytes, BodyError>(Bytes::from(data.clone()))]);
         let (limited, counter) = limit_stream(stream, 8);
         let result: std::result::Result<Vec<Bytes>, BodyError> = limited.try_collect().await;
 

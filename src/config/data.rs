@@ -12,7 +12,7 @@ pub(crate) const DEFAULT_MAX_BUFFERED_BYTES: u64 = 8 * 1024 * 1024;
 /// Use [`UploaderConfigBuilder`] to construct this.
 #[derive(Clone, Debug)]
 pub struct UploaderConfig {
-    /// S3-compatible endpoint URL (e.g., "https://s3.example.com")
+    /// S3-compatible endpoint URL (e.g., "<https://s3.example.com>")
     pub endpoint: String,
 
     /// S3 region (e.g., "garage" or "us-east-1")
@@ -390,8 +390,10 @@ impl UploaderConfig {
             access_key_id: std::env::var("AWS_ACCESS_KEY_ID").map_err(|_| Error::Config {
                 message: "missing environment variable AWS_ACCESS_KEY_ID".into(),
             })?,
-            secret_access_key: std::env::var("AWS_SECRET_ACCESS_KEY").map_err(|_| Error::Config {
-                message: "missing environment variable AWS_SECRET_ACCESS_KEY".into(),
+            secret_access_key: std::env::var("AWS_SECRET_ACCESS_KEY").map_err(|_| {
+                Error::Config {
+                    message: "missing environment variable AWS_SECRET_ACCESS_KEY".into(),
+                }
             })?,
             download_timeout: Duration::from_secs(DEFAULT_DOWNLOAD_TIMEOUT_SECS),
             max_file_size: DEFAULT_MAX_FILE_SIZE,
@@ -639,8 +641,7 @@ mod tests {
         std::fs::write(dir.join("bucket"), "test-bucket").expect("expected bucket file");
         std::fs::write(dir.join("public_url"), "https://cdn.example.com")
             .expect("expected public url file");
-        std::fs::write(dir.join("access_key_id"), "access_key")
-            .expect("expected access key file");
+        std::fs::write(dir.join("access_key_id"), "access_key").expect("expected access key file");
         std::fs::write(dir.join("secret_access_key"), "secret_key")
             .expect("expected secret key file");
 

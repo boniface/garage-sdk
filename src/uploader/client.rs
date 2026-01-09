@@ -6,7 +6,7 @@ use crate::storage::{S3Storage, StorageClient, StorageInput};
 use crate::types::UploadResult;
 use aws_config::BehaviorVersion;
 use aws_credential_types::Credentials;
-use aws_sdk_s3::{primitives::ByteStream, Client};
+use aws_sdk_s3::{Client, primitives::ByteStream};
 use aws_types::region::Region;
 use futures_util::TryStreamExt;
 use http_body::Frame;
@@ -114,10 +114,12 @@ where
         let path = path.as_ref();
 
         // Validate path exists and is a file
-        let metadata = tokio::fs::metadata(path).await.map_err(|e| Error::FileRead {
-            path: path.display().to_string(),
-            source: e,
-        })?;
+        let metadata = tokio::fs::metadata(path)
+            .await
+            .map_err(|e| Error::FileRead {
+                path: path.display().to_string(),
+                source: e,
+            })?;
 
         if !metadata.is_file() {
             return Err(Error::InvalidPath {
@@ -135,17 +137,14 @@ where
             });
         }
 
-        let file_name = path
-            .file_name()
-            .and_then(|n| n.to_str())
-            .ok_or_else(|| Error::InvalidPath {
-                reason: "could not extract filename".into(),
-            })?;
+        let file_name =
+            path.file_name()
+                .and_then(|n| n.to_str())
+                .ok_or_else(|| Error::InvalidPath {
+                    reason: "could not extract filename".into(),
+                })?;
 
-        let ext = path
-            .extension()
-            .and_then(|e| e.to_str())
-            .unwrap_or("bin");
+        let ext = path.extension().and_then(|e| e.to_str()).unwrap_or("bin");
 
         let content_type = mime_guess::from_path(path)
             .first_or_octet_stream()
@@ -158,10 +157,12 @@ where
             "uploading file from path"
         );
 
-        let body = ByteStream::from_path(path).await.map_err(|e| Error::FileRead {
-            path: path.display().to_string(),
-            source: std::io::Error::other(e.to_string()),
-        })?;
+        let body = ByteStream::from_path(path)
+            .await
+            .map_err(|e| Error::FileRead {
+                path: path.display().to_string(),
+                source: std::io::Error::other(e.to_string()),
+            })?;
 
         let key = self
             .key_generator
@@ -249,12 +250,7 @@ where
                     })?;
 
                 let size = size_counter.load(std::sync::atomic::Ordering::Relaxed);
-                Ok(self.build_upload_result(
-                    key,
-                    download.content_type,
-                    size,
-                    result.etag,
-                ))
+                Ok(self.build_upload_result(key, download.content_type, size, result.etag))
             }
         }
     }

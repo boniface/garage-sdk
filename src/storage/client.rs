@@ -1,4 +1,4 @@
-use aws_sdk_s3::{primitives::ByteStream, Client};
+use aws_sdk_s3::{Client, primitives::ByteStream};
 use std::error::Error as StdError;
 use std::future::Future;
 
@@ -52,8 +52,9 @@ impl S3Storage {
 
 impl StorageClient for S3Storage {
     type Error = aws_sdk_s3::Error;
-    type Future<'a> =
-        std::pin::Pin<Box<dyn Future<Output = std::result::Result<StorageResult, Self::Error>> + Send + 'a>>;
+    type Future<'a> = std::pin::Pin<
+        Box<dyn Future<Output = std::result::Result<StorageResult, Self::Error>> + Send + 'a>,
+    >;
 
     fn put_object<'a>(&'a self, input: StorageInput) -> Self::Future<'a> {
         Box::pin(async move {

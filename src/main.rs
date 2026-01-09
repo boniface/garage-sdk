@@ -19,8 +19,8 @@ async fn main() -> Result<()> {
     // Initialize tracing for debug output (optional)
     tracing_subscriber::fmt::init();
 
-    let config = UploaderConfig::from_env()
-        .context("failed to build uploader config from environment")?;
+    let config =
+        UploaderConfig::from_env().context("failed to build uploader config from environment")?;
     let uploader = GarageUploader::new(config).context("failed to initialize uploader")?;
 
     // Example 1: Upload local file (optional)
@@ -75,7 +75,11 @@ async fn main() -> Result<()> {
     info!("uploading raw bytes");
     let sample_json = r#"{"message": "Hello, World!"}"#;
     match uploader
-        .upload_bytes(sample_json.as_bytes().to_vec(), "application/json", Some("json"))
+        .upload_bytes(
+            sample_json.as_bytes().to_vec(),
+            "application/json",
+            Some("json"),
+        )
         .await
     {
         Ok(result) => {
