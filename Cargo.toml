@@ -34,7 +34,7 @@ default = []
 example = ["dep:anyhow", "dep:tracing-subscriber", "tokio/macros", "tokio/rt-multi-thread"]
 
 [dependencies]
-aws-sdk-s3 = "1.15"
+aws-sdk-s3 = "1.120"
 aws-types = "1.1"
 aws-credential-types = "1.1"
 aws-config = "1.1"
